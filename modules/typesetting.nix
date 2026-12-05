@@ -9,7 +9,7 @@
 
     pandoc
 
-    zotero
+    #zotero # Is not cached for 26.05
   ];
 
 }

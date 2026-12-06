@@ -84,7 +84,6 @@
         pkiBundle = "/var/lib/sbctl";
       };
       initrd = {
-        systemd.enable = true;
         luks.devices = {
           cryptlvm = {
 	      device = "/dev/disk/by-uuid/45a8e584-409d-4627-8679-b8cdb837afc4";

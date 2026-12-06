@@ -1,4 +1,4 @@
-{ inputs, outputs, config, lib, pkgs, pkgs-unstable, ... }:
+{ inputs, outputs, config, lib, pkgs, ... }:
 
 {
   imports =
@@ -46,7 +46,6 @@
 
   services.renovate = {
     enable = true;
-    package = pkgs-unstable.renovate;
     schedule = "*:0/10";
     credentials = {
       RENOVATE_TOKEN = config.age.secrets.renovate-token.path;

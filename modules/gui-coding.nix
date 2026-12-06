@@ -4,8 +4,8 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
-    jetbrains.idea
-    jetbrains.pycharm
+    intellij-idea
+    pycharm
 
     vscodium-fhs
 

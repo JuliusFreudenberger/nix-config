@@ -7,7 +7,7 @@
     remmina
     gparted
 
-    teleport_17.client
+    teleport_18.client
     opkssh
     nix-output-monitor
   ];

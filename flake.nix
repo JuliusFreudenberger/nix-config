@@ -12,10 +12,10 @@
 
   inputs = {
     nixpkgs-unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.05/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     home-manager = {
-      url = "github:JuliusFreudenberger/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     auto-cpufreq = {
@@ -36,7 +36,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.0.0";
+      url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     gram-extensions = {
@@ -140,9 +140,6 @@
 
         specialArgs = {
           inherit inputs outputs;
-          pkgs-unstable = import nixpkgs-unstable {
-            inherit system;
-          };
         };
 
         modules = [
@@ -193,9 +190,6 @@
         specialArgs = {
           inherit inputs outputs;
 
-          pkgs-unstable = import nixpkgs-unstable {
-            inherit system;
-          };
         };
 
         modules = [
@@ -216,7 +210,6 @@
           ./hosts/busch-forgejo-actions-runner
           disko.nixosModules.disko
           agenix.nixosModules.default
-          "${inputs.nixpkgs-unstable}/nixos/modules/services/continuous-integration/forgejo-runner.nix"
         ];
       };
 
@@ -243,9 +236,6 @@
 
         specialArgs = {
           inherit inputs outputs;
-          pkgs-unstable = import nixpkgs-unstable {
-            inherit system;
-          };
         };
 
         modules = [
@@ -260,9 +250,6 @@
 
         specialArgs = {
           inherit inputs outputs;
-          pkgs-unstable = import nixpkgs-unstable {
-            inherit system;
-          };
         };
 
         modules = [
@@ -320,7 +307,7 @@
         java21-maven = pkgs.mkShell { packages = with pkgs; [ maven jdk21 ]; };
         texlive-with-pygments = pkgs.mkShell { packages = with pkgs; [ texliveFull python3Packages.pygments ]; };
         php8 = pkgs.mkShell { packages = with pkgs; [
-          (php82.buildEnv {
+          (php83.buildEnv {
             extensions = ({ enabled, all }: enabled ++ (with all; [
               xdebug
             ]));
@@ -328,7 +315,7 @@
               xdebug.mode=debug
             '';
           })
-          php82Packages.composer
+          php83Packages.composer
         ];};
         python-jupyter = pkgs.mkShell { packages = [ (pkgs.python3.withPackages (ps: with ps; [
           ipykernel jupyterlab matplotlib numpy pandas

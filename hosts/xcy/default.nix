@@ -1,4 +1,4 @@
-{ inputs, outputs, config, lib, pkgs, pkgs-unstable, ... }:
+{ inputs, outputs, config, lib, pkgs, ... }:
 
 {
   imports =
@@ -80,7 +80,6 @@
     tmp.cleanOnBoot = true;
     tmp.useTmpfs = true;
     growPartition = true;
-    initrd.systemd.enable = true;
     loader = {
       efi.canTouchEfiVariables = true;
       grub.enable = false;

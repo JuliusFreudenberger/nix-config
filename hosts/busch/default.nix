@@ -1,4 +1,4 @@
-{ inputs, outputs, config, lib, pkgs, pkgs-unstable, ... }:
+{ inputs, outputs, config, lib, pkgs, ... }:
 
 {
   imports =
@@ -32,7 +32,6 @@
 
   services = {
     netbird = {
-      package = pkgs-unstable.netbird;
       useRoutingFeatures = "both";
       clients.wt0 = {
         hardened = false;

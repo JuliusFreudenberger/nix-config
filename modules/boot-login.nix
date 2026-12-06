@@ -4,7 +4,6 @@
   ...
 }: {
   boot = {
-    initrd.systemd.enable = true;
     kernelParams = ["quiet"];
     plymouth = {
       enable = true;
@@ -39,7 +38,7 @@
     };
   };
 
-  programs.regreet = {
+  services.displayManager.regreet = {
     enable = true;
     theme = {
       name = "Adwaita-dark";

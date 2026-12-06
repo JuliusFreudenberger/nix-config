@@ -4,7 +4,7 @@
   ...
 }: {
   environment.systemPackages = with pkgs; [
-    libreoffice-fresh
+    libreoffice
     hunspell hyphen
     hunspellDicts.en_US hyphenDicts.en_US
     hunspellDicts.de_DE hyphenDicts.de_DE

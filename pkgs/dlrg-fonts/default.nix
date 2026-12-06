@@ -1,6 +1,6 @@
-{ stdenv, lib, requireFile, pkgs }: let
+{ stdenvNoCC, lib, requireFile, pkgs }: let
   in
-  stdenv.mkDerivation rec {
+  stdenvNoCC.mkDerivation rec {
     name = "dlrg-fonts";
     version = "0-unstable-2019-11-19";
     src = requireFile {

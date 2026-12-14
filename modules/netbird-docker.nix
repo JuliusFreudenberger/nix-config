@@ -65,7 +65,7 @@ in {
     services.netbird.useRoutingFeatures = lib.mkDefault "server";
     virtualisation.oci-containers.containers = {
       netbird-dashboard = {
-        image = "netbirdio/dashboard:v2.96.0";
+        image = "netbirdio/dashboard:v2.102.0";
         autoStart = true;
         networks = [
           "traefik"
@@ -99,7 +99,7 @@ in {
         ];
       };
       netbird-server = {
-        image = "netbirdio/netbird-server:0.81.5@sha256:6799c37020ff70b9708d0e13bfe7b7a5004084caad86ba165ffe5ea1c84c0ea2";
+        image = "netbirdio/netbird-server:0.85.1@sha256:8d678300c3fce70c627a86e44b3878bfc1ed491be21cc2cfb397aaae231fb6d8";
         autoStart = true;
         networks = [
           "traefik"
@@ -177,7 +177,7 @@ in {
         ];
       };
       netbird-proxy = {
-        image = "netbirdio/reverse-proxy:0.81.5@sha256:128f1abd1e80460bd362c73698d1a6c63cf1ed859c55e1de01beb7cb5796f2a4";
+        image = "netbirdio/reverse-proxy:0.85.1@sha256:c5682f83eab080e0cc6f3119569ad4cb6b97a395a2752c0c4e3da02f8d8a8317";
         autoStart = true;
         ports = [
           "51820:51820/udp"

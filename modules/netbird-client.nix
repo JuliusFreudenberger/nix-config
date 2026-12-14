@@ -64,7 +64,7 @@ in {
 
     virtualisation.oci-containers.containers = lib.mkIf (cfg.docker.setupKey != null) {
       netbird = {
-        image = "netbirdio/netbird:0.81.5-rootless@sha256:31686f0326732641702a6dc9e6fdc08820a2873f477c58f9f17c8883dad01597";
+        image = "netbirdio/netbird:0.85.1-rootless@sha256:bb9bb029211fc4ad5470456525dd8d9e415f60d6db6e466c9da8f64a9ea17f1e";
         autoStart = true;
         hostname = "${config.networking.hostName}-docker";
         networks = [

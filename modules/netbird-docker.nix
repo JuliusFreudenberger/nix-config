@@ -65,7 +65,7 @@ in {
     services.netbird.useRoutingFeatures = lib.mkDefault "server";
     virtualisation.oci-containers.containers = {
       netbird-dashboard = {
-        image = "netbirdio/dashboard:v2.102.0";
+        image = "netbirdio/dashboard:v2.102.1";
         autoStart = true;
         networks = [
           "traefik"

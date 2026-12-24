@@ -29,12 +29,14 @@
     };
     tmp.useTmpfs = true;
   };
+  vm.id = 102;
 
   hardware = {
     graphics.enable = true;
     nvidia = {
       package = config.boot.kernelPackages.nvidiaPackages.legacy_470;
       # TODO GTX 970 or GTX 960 driver 580 (>= 545)
+      nvidiaSettings = false;
     };
     nvidia-container-toolkit.enable = true;
   };

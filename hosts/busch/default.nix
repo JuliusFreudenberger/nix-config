@@ -5,6 +5,7 @@
     [
       ./disko.nix
       ./secrets.nix
+      ./zfs-pools.nix
 
       ../../modules/nix.nix
       ../../modules/auto-upgrade.nix
@@ -29,6 +30,7 @@
   system.autoUpgrade.allowReboot = false;
 
   networking.hostName = "busch"; # Define your hostname.
+  networking.hostId = "984a3f40";
 
   services = {
     netbird = {

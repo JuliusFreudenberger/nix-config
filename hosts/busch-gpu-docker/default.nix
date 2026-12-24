@@ -29,7 +29,6 @@
     };
     tmp.useTmpfs = true;
   };
-  vm.id = 102;
 
   hardware = {
     graphics.enable = true;

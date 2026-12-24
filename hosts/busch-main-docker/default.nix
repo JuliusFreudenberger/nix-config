@@ -10,6 +10,7 @@
       ../../modules/nix.nix
       ../../modules/auto-upgrade.nix
       ../../modules/qemu-guest.nix
+      ../../modules/busch-guest.nix
       ../../modules/locale.nix
       ../../modules/server-cli.nix
       ../../modules/sshd.nix
@@ -30,6 +31,7 @@
     tmp.useTmpfs = true;
   };
   networking.hostName = "busch-main-docker"; # Define your hostname.
+  vm.id = 101;
 
   services.netbird-client = {
     enable = true;

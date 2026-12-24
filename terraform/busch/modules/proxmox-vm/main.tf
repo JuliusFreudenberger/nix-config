@@ -49,6 +49,12 @@ resource "proxmox_vm_qemu" "truenas" {
     model  = "virtio"
   }
 
+  network {
+    id     = 1
+    bridge = "vmbr1"
+    model  = "virtio"
+  }
+
   dynamic "pci" {
     for_each = { for device in var.mapped_pcie_devices : index(var.mapped_pcie_devices, device) => device }
 

@@ -9,6 +9,7 @@
       ../../users/julius/nixos-server.nix
       ../../modules/nix.nix
       ../../modules/qemu-guest.nix
+      ../../modules/busch-guest.nix
       ../../modules/auto-upgrade.nix
       ../../modules/locale.nix
       ../../modules/server-cli.nix
@@ -29,6 +30,7 @@
     };
     tmp.useTmpfs = true;
   };
+  vm.id = 102;
 
   hardware = {
     graphics.enable = true;

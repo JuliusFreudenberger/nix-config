@@ -73,7 +73,7 @@
       ipAddress = "192.168.7.252";
 
       # Make vmbr0 bridge visible in Proxmox web interface
-      bridges = [ "vmbr0" ];
+      bridges = [ "vmbr0" "vmbr1" ];
     };
     openiscsi = {
       enable = true;
@@ -114,6 +114,23 @@
         DHCP = "ipv4";
       };
       linkConfig.RequiredForOnline = "routable";
+    };
+
+    netdevs."vmbr1" = {
+      netdevConfig = {
+        Name = "vmbr1";
+        Kind = "bridge";
+      };
+    };
+
+    networks."20-vm-bridge" = {
+      matchConfig.Name = "vmbr1";
+      address = [ "10.10.10.1/24" ];
+      networkConfig = {
+        ConfigureWithoutCarrier = true;
+        IPv6AcceptRA = false;
+      };
+      linkConfig.RequiredForOnline = "no";
     };
   };
 
